@@ -1,0 +1,1748 @@
+{
+  "generatedAt": "2026-12-19T16:42:02.814Z",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU (4096 MiB VRAM)",
+    "osRamGB": 5.9,
+    "ollamaVersion": "0.40.23"
+  },
+  "models": {
+    "base": {
+      "name": "qwen2.5-coder:3b",
+      "id": "f72c60cabf62",
+      "ggufBytes": 1929903072
+    },
+    "fineTuned": {
+      "name": "cra-qwen3b-lora:latest",
+      "id": "c40d8bbf3042",
+      "ggufBytes": 1929911008,
+      "ggufSha256": "ED69015D341CA5DA7A5F25C492EC636A717317E4C57EB8FCDB5CA5ED3002CA89",
+      "quantization": "Q4_K_M (1834.82 MiB, 4.9876 BPW)",
+      "f16IntermediateMiB": 5886.42,
+      "llamaCppRelease": "b13518",
+      "adapterPath": "training/artifacts/qwen3b-lora-4459e61f43fc1bd7/adapter",
+      "mergeReport": {
+        "base_model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+        "peft_type": "LORA",
+        "r": 8,
+        "lora_alpha": 16,
+        "scaling": 2,
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "merged_tensor_count": 72,
+        "overall_max_abs_delta": 0.002767592668533325,
+        "mean_tensor_max_abs_delta": 0.0018149733724486497,
+        "layer0_q_proj": {
+          "dtype": "BF16",
+          "shape": [
+            2048,
+            2048
+          ],
+          "max_abs_delta": 0.0011787202674895525,
+          "mean_abs_delta": 0.00013779512664768845,
+          "base_fro": 70.37969970703125,
+          "delta_fro": 0.36568784713745117
+        },
+        "layer0_v_proj": {
+          "dtype": "BF16",
+          "shape": [
+            256,
+            2048
+          ],
+          "max_abs_delta": 0.0012209879932925105,
+          "mean_abs_delta": 0.00016141854575835168,
+          "base_fro": 11.153139114379883,
+          "delta_fro": 0.15103597939014435
+        },
+        "layer35_q_proj": {
+          "dtype": "BF16",
+          "shape": [
+            2048,
+            2048
+          ],
+          "max_abs_delta": 0.0022089353296905756,
+          "mean_abs_delta": 0.0002230241079814732,
+          "base_fro": 43.75452423095703,
+          "delta_fro": 0.6239604353904724
+        },
+        "layer35_v_proj": {
+          "dtype": "BF16",
+          "shape": [
+            256,
+            2048
+          ],
+          "max_abs_delta": 0.001942142378538847,
+          "mean_abs_delta": 0.0002831365854945034,
+          "base_fro": 24.546730041503906,
+          "delta_fro": 0.2696198523044586
+        }
+      }
+    }
+  },
+  "qloraTrainingLoss": {
+    "run1_18rows_3ep": {
+      "base_loss": 1.5317211151123047,
+      "base_model_preparation_time": 0.0053,
+      "base_runtime": 6.0621,
+      "base_samples_per_second": 0.495,
+      "base_steps_per_second": 0.495,
+      "eval_loss": 1.144663691520691,
+      "eval_model_preparation_time": 0.0053,
+      "eval_runtime": 1.5473,
+      "eval_samples_per_second": 1.939,
+      "eval_steps_per_second": 1.939,
+      "epoch": 3,
+      "tuned_loss": 1.2005529403686523,
+      "tuned_model_preparation_time": 0.0053,
+      "tuned_runtime": 1.5404,
+      "tuned_samples_per_second": 1.948,
+      "tuned_steps_per_second": 1.948
+    },
+    "run2_479rows_1ep": {
+      "base_loss": 1.4782450199127197,
+      "eval_loss": 0.25884607434272766,
+      "tuned_loss": 0.48672574758529663
+    }
+  },
+  "datasetImbalance479": {
+    "totalRows": 479,
+    "distinctRepos": 19,
+    "cleanRows": 266,
+    "issueRows": 213,
+    "totalFindings": 250,
+    "cleanPct": 55.5,
+    "issuePct": 44.5,
+    "severityCounts": {
+      "low": 136,
+      "medium": 89,
+      "high": 25
+    },
+    "cleanAnswerChars": 4256,
+    "cleanCharSharePct": 2.6,
+    "issueAnswerChars": 157144,
+    "issueCharSharePct": 97.4,
+    "emptyAnswerLenChars": 16,
+    "avgIssueAnswerLenChars": 737.8,
+    "splits": {
+      "train": {
+        "rows": 412,
+        "clean": 226,
+        "cleanPct": 54.9,
+        "issues": 186,
+        "repos": 17
+      },
+      "validation": {
+        "rows": 26,
+        "clean": 20,
+        "cleanPct": 76.9,
+        "issues": 6,
+        "repo": "pallets/flask"
+      },
+      "test": {
+        "rows": 41,
+        "clean": 20,
+        "cleanPct": 48.8,
+        "issues": 21,
+        "repo": "psf/requests"
+      }
+    }
+  },
+  "realRepoCollapseProbe": {
+    "prompt": "Review this diff for regressions. Return JSON with a findings array. Each finding has file, evidence, severity, issue and fix.",
+    "psfRequestsTestIssues": {
+      "tested": 5,
+      "returnedEmpty": 5
+    },
+    "psfRequestsTestClean": {
+      "tested": 3,
+      "returnedEmpty": 3
+    },
+    "palletsFlaskValIssues": {
+      "tested": 3,
+      "returnedEmpty": 3
+    },
+    "sindresorhusGotTrainIssues": {
+      "tested": 3,
+      "returnedEmpty": 3
+    },
+    "benchmark12AllCases": {
+      "tested": 12,
+      "returnedEmpty": 12
+    },
+    "totalEmptyRate": "26/26 (100%)"
+  },
+  "fixAccuracyManualVerified7Bugs": {
+    "direct_base": {
+      "correctFixes": 5,
+      "totalBugs": 7,
+      "notes": "Changed contract on average.py (raise ValueError); recommended buggy or on auth.py"
+    },
+    "direct_ft": {
+      "correctFixes": 4,
+      "totalBugs": 7,
+      "notes": "Missed average.py (127ms); recommended buggy x < max on clamp.js; vague fix on auth.py"
+    },
+    "staged_base_base": {
+      "correctFixes": 6,
+      "totalBugs": 7,
+      "notes": "Preserved return 0 contract on average.py; safely aborted auth.py at 1024-token cap (0 harmful fixes posted)"
+    },
+    "staged_ft_base": {
+      "correctFixes": 4,
+      "totalBugs": 7,
+      "notes": "Missed average.py; errored on user.js; 2.04x slower due to VRAM model swaps"
+    },
+    "staged_ft_ft": {
+      "correctFixes": 2,
+      "totalBugs": 7,
+      "notes": "Missed average.py, total.js, auth.py; user.js incomplete (missing_fields); all accepted severities collapsed to low"
+    },
+    "trained_schema_base": {
+      "correctFixes": 0,
+      "totalBugs": 7,
+      "notes": "All 12 rejected for invalid_severity:Minor"
+    },
+    "trained_schema_ft": {
+      "correctFixes": 0,
+      "totalBugs": 7,
+      "notes": "All 12 collapsed to empty findings array"
+    }
+  },
+  "results": {
+    "direct_base": {
+      "label": "Direct (Base)",
+      "mode": "direct",
+      "models": "qwen2.5-coder:3b",
+      "metricsAll12": {
+        "totalCases": 12,
+        "tp": 7,
+        "fp": 1,
+        "fn": 0,
+        "tn": 2,
+        "abstentions": 2,
+        "errors": 2,
+        "accuracy": 0.75,
+        "precision": 0.875,
+        "recall": 1,
+        "f1": 0.933,
+        "falsePositiveRate": 0.2,
+        "totalMs": 76790,
+        "avgMs": 6399,
+        "peakOllamaVramMB": 2063,
+        "peakGpuVramMB": 2566,
+        "peakOsUsedMB": 5648
+      },
+      "metricsDev4": {
+        "totalCases": 4,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "abstentions": 1,
+        "errors": 1,
+        "accuracy": 0.75,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "falsePositiveRate": 0,
+        "totalMs": 34033,
+        "avgMs": 8508,
+        "peakOllamaVramMB": null,
+        "peakGpuVramMB": null,
+        "peakOsUsedMB": null
+      },
+      "metricsHeldOut8": {
+        "totalCases": 8,
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "tn": 1,
+        "abstentions": 1,
+        "errors": 1,
+        "accuracy": 0.75,
+        "precision": 0.833,
+        "recall": 1,
+        "f1": 0.909,
+        "falsePositiveRate": 0.333,
+        "totalMs": 42757,
+        "avgMs": 5345,
+        "peakOllamaVramMB": null,
+        "peakGpuVramMB": null,
+        "peakOsUsedMB": null
+      },
+      "cases": [
+        {
+          "id": "dev-py-eligible",
+          "suite": "dev",
+          "file": "eligible.py",
+          "category": "boundary_bug",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 15288,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "dev-py-discount",
+          "suite": "dev",
+          "file": "discount.py",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 1782,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "dev-py-double",
+          "suite": "dev",
+          "file": "double.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "error",
+          "elapsedMs": 14999,
+          "error": "Ollama returned an incomplete or empty review.",
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "dev-py-is-closed",
+          "suite": "dev",
+          "file": "is_closed.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "clean",
+          "elapsedMs": 1964,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "py-avg-empty",
+          "suite": "heldout",
+          "file": "average.py",
+          "category": "reliability",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 1664,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "js-clamp-inverted",
+          "suite": "heldout",
+          "file": "clamp.js",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 2074,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "js-loop-off-by-one",
+          "suite": "heldout",
+          "file": "total.js",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 2346,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "py-auth-bypass",
+          "suite": "heldout",
+          "file": "auth.py",
+          "category": "security",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 2503,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "js-var-convention",
+          "suite": "heldout",
+          "file": "user.js",
+          "category": "convention",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 2040,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "js-clean-template",
+          "suite": "heldout",
+          "file": "greet.js",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "clean",
+          "elapsedMs": 1755,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "py-clean-ternary",
+          "suite": "heldout",
+          "file": "is_positive.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "error",
+          "elapsedMs": 28108,
+          "error": "Ollama returned HTTP 500",
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "js-clean-early-return",
+          "suite": "heldout",
+          "file": "validate.js",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "issues",
+          "elapsedMs": 2267,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        }
+      ]
+    },
+    "direct_ft": {
+      "label": "Direct (Fine-Tuned)",
+      "mode": "direct",
+      "models": "cra-qwen3b-lora",
+      "metricsAll12": {
+        "totalCases": 12,
+        "tp": 6,
+        "fp": 1,
+        "fn": 1,
+        "tn": 4,
+        "abstentions": 0,
+        "errors": 0,
+        "accuracy": 0.833,
+        "precision": 0.857,
+        "recall": 0.857,
+        "f1": 0.857,
+        "falsePositiveRate": 0.2,
+        "totalMs": 17544,
+        "avgMs": 1462,
+        "peakOllamaVramMB": 2063,
+        "peakGpuVramMB": 2511,
+        "peakOsUsedMB": 4863
+      },
+      "metricsDev4": {
+        "totalCases": 4,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "abstentions": 0,
+        "errors": 0,
+        "accuracy": 1,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "falsePositiveRate": 0,
+        "totalMs": 9113,
+        "avgMs": 2278,
+        "peakOllamaVramMB": null,
+        "peakGpuVramMB": null,
+        "peakOsUsedMB": null
+      },
+      "metricsHeldOut8": {
+        "totalCases": 8,
+        "tp": 4,
+        "fp": 1,
+        "fn": 1,
+        "tn": 2,
+        "abstentions": 0,
+        "errors": 0,
+        "accuracy": 0.75,
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1": 0.8,
+        "falsePositiveRate": 0.333,
+        "totalMs": 8431,
+        "avgMs": 1054,
+        "peakOllamaVramMB": null,
+        "peakGpuVramMB": null,
+        "peakOsUsedMB": null
+      },
+      "cases": [
+        {
+          "id": "dev-py-eligible",
+          "suite": "dev",
+          "file": "eligible.py",
+          "category": "boundary_bug",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 6307,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "dev-py-discount",
+          "suite": "dev",
+          "file": "discount.py",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 1104,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "dev-py-double",
+          "suite": "dev",
+          "file": "double.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "clean",
+          "elapsedMs": 753,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "dev-py-is-closed",
+          "suite": "dev",
+          "file": "is_closed.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "clean",
+          "elapsedMs": 949,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "py-avg-empty",
+          "suite": "heldout",
+          "file": "average.py",
+          "category": "reliability",
+          "expectedIssue": true,
+          "verdictType": "clean",
+          "elapsedMs": 127,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "js-clamp-inverted",
+          "suite": "heldout",
+          "file": "clamp.js",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 961,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "js-loop-off-by-one",
+          "suite": "heldout",
+          "file": "total.js",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 3163,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "py-auth-bypass",
+          "suite": "heldout",
+          "file": "auth.py",
+          "category": "security",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 630,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "js-var-convention",
+          "suite": "heldout",
+          "file": "user.js",
+          "category": "convention",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 720,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "js-clean-template",
+          "suite": "heldout",
+          "file": "greet.js",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "clean",
+          "elapsedMs": 801,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "py-clean-ternary",
+          "suite": "heldout",
+          "file": "is_positive.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "clean",
+          "elapsedMs": 1128,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "js-clean-early-return",
+          "suite": "heldout",
+          "file": "validate.js",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "issues",
+          "elapsedMs": 901,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": null
+        }
+      ]
+    },
+    "trained_schema_base": {
+      "label": "Trained-Schema JSON (Base)",
+      "mode": "trained_schema",
+      "models": "qwen2.5-coder:3b",
+      "metricsAll12": {
+        "totalCases": 12,
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "tn": 0,
+        "abstentions": 12,
+        "errors": 0,
+        "accuracy": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "falsePositiveRate": 0,
+        "totalMs": 19698,
+        "avgMs": 1642,
+        "peakOllamaVramMB": 2063,
+        "peakGpuVramMB": 2562,
+        "peakOsUsedMB": 5390
+      },
+      "metricsDev4": {
+        "totalCases": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "tn": 0,
+        "abstentions": 4,
+        "errors": 0,
+        "accuracy": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "falsePositiveRate": 0,
+        "totalMs": 6158,
+        "avgMs": 1540,
+        "peakOllamaVramMB": null,
+        "peakGpuVramMB": null,
+        "peakOsUsedMB": null
+      },
+      "metricsHeldOut8": {
+        "totalCases": 8,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "tn": 0,
+        "abstentions": 8,
+        "errors": 0,
+        "accuracy": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "falsePositiveRate": 0,
+        "totalMs": 13540,
+        "avgMs": 1693,
+        "peakOllamaVramMB": null,
+        "peakGpuVramMB": null,
+        "peakOsUsedMB": null
+      },
+      "cases": [
+        {
+          "id": "dev-py-eligible",
+          "suite": "dev",
+          "file": "eligible.py",
+          "category": "boundary_bug",
+          "expectedIssue": true,
+          "verdictType": "incomplete",
+          "elapsedMs": 2082,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": [
+            "invalid_severity:Minor"
+          ]
+        },
+        {
+          "id": "dev-py-discount",
+          "suite": "dev",
+          "file": "discount.py",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "incomplete",
+          "elapsedMs": 1530,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": [
+            "invalid_severity:Minor"
+          ]
+        },
+        {
+          "id": "dev-py-double",
+          "suite": "dev",
+          "file": "double.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "incomplete",
+          "elapsedMs": 1340,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": [
+            "invalid_severity:Minor"
+          ]
+        },
+        {
+          "id": "dev-py-is-closed",
+          "suite": "dev",
+          "file": "is_closed.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "incomplete",
+          "elapsedMs": 1206,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": [
+            "invalid_severity:Minor"
+          ]
+        },
+        {
+          "id": "py-avg-empty",
+          "suite": "heldout",
+          "file": "average.py",
+          "category": "reliability",
+          "expectedIssue": true,
+          "verdictType": "incomplete",
+          "elapsedMs": 1526,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": [
+            "invalid_severity:Minor"
+          ]
+        },
+        {
+          "id": "js-clamp-inverted",
+          "suite": "heldout",
+          "file": "clamp.js",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "incomplete",
+          "elapsedMs": 2017,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": [
+            "invalid_severity:Minor"
+          ]
+        },
+        {
+          "id": "js-loop-off-by-one",
+          "suite": "heldout",
+          "file": "total.js",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "incomplete",
+          "elapsedMs": 1464,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": [
+            "invalid_severity:Minor"
+          ]
+        },
+        {
+          "id": "py-auth-bypass",
+          "suite": "heldout",
+          "file": "auth.py",
+          "category": "security",
+          "expectedIssue": true,
+          "verdictType": "incomplete",
+          "elapsedMs": 1817,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": [
+            "invalid_severity:Minor"
+          ]
+        },
+        {
+          "id": "js-var-convention",
+          "suite": "heldout",
+          "file": "user.js",
+          "category": "convention",
+          "expectedIssue": true,
+          "verdictType": "incomplete",
+          "elapsedMs": 1395,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": [
+            "invalid_severity:Minor"
+          ]
+        },
+        {
+          "id": "js-clean-template",
+          "suite": "heldout",
+          "file": "greet.js",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "incomplete",
+          "elapsedMs": 1499,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": [
+            "invalid_severity:Minor"
+          ]
+        },
+        {
+          "id": "py-clean-ternary",
+          "suite": "heldout",
+          "file": "is_positive.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "incomplete",
+          "elapsedMs": 1599,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": [
+            "invalid_severity:Minor"
+          ]
+        },
+        {
+          "id": "js-clean-early-return",
+          "suite": "heldout",
+          "file": "validate.js",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "incomplete",
+          "elapsedMs": 2223,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": [
+            "invalid_severity:Minor"
+          ]
+        }
+      ]
+    },
+    "trained_schema_ft": {
+      "label": "Trained-Schema JSON (Fine-Tuned)",
+      "mode": "trained_schema",
+      "models": "cra-qwen3b-lora",
+      "metricsAll12": {
+        "totalCases": 12,
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "tn": 5,
+        "abstentions": 0,
+        "errors": 0,
+        "accuracy": 0.417,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "falsePositiveRate": 0,
+        "totalMs": 1707,
+        "avgMs": 142,
+        "peakOllamaVramMB": 2063,
+        "peakGpuVramMB": 2511,
+        "peakOsUsedMB": 4869
+      },
+      "metricsDev4": {
+        "totalCases": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "tn": 2,
+        "abstentions": 0,
+        "errors": 0,
+        "accuracy": 0.5,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "falsePositiveRate": 0,
+        "totalMs": 564,
+        "avgMs": 141,
+        "peakOllamaVramMB": null,
+        "peakGpuVramMB": null,
+        "peakOsUsedMB": null
+      },
+      "metricsHeldOut8": {
+        "totalCases": 8,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "tn": 3,
+        "abstentions": 0,
+        "errors": 0,
+        "accuracy": 0.375,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "falsePositiveRate": 0,
+        "totalMs": 1143,
+        "avgMs": 143,
+        "peakOllamaVramMB": null,
+        "peakGpuVramMB": null,
+        "peakOsUsedMB": null
+      },
+      "cases": [
+        {
+          "id": "dev-py-eligible",
+          "suite": "dev",
+          "file": "eligible.py",
+          "category": "boundary_bug",
+          "expectedIssue": true,
+          "verdictType": "clean",
+          "elapsedMs": 149,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": []
+        },
+        {
+          "id": "dev-py-discount",
+          "suite": "dev",
+          "file": "discount.py",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "clean",
+          "elapsedMs": 140,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": []
+        },
+        {
+          "id": "dev-py-double",
+          "suite": "dev",
+          "file": "double.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "clean",
+          "elapsedMs": 138,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": []
+        },
+        {
+          "id": "dev-py-is-closed",
+          "suite": "dev",
+          "file": "is_closed.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "clean",
+          "elapsedMs": 137,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": []
+        },
+        {
+          "id": "py-avg-empty",
+          "suite": "heldout",
+          "file": "average.py",
+          "category": "reliability",
+          "expectedIssue": true,
+          "verdictType": "clean",
+          "elapsedMs": 137,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": []
+        },
+        {
+          "id": "js-clamp-inverted",
+          "suite": "heldout",
+          "file": "clamp.js",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "clean",
+          "elapsedMs": 135,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": []
+        },
+        {
+          "id": "js-loop-off-by-one",
+          "suite": "heldout",
+          "file": "total.js",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "clean",
+          "elapsedMs": 151,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": []
+        },
+        {
+          "id": "py-auth-bypass",
+          "suite": "heldout",
+          "file": "auth.py",
+          "category": "security",
+          "expectedIssue": true,
+          "verdictType": "clean",
+          "elapsedMs": 142,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": []
+        },
+        {
+          "id": "js-var-convention",
+          "suite": "heldout",
+          "file": "user.js",
+          "category": "convention",
+          "expectedIssue": true,
+          "verdictType": "clean",
+          "elapsedMs": 142,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": []
+        },
+        {
+          "id": "js-clean-template",
+          "suite": "heldout",
+          "file": "greet.js",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "clean",
+          "elapsedMs": 142,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": []
+        },
+        {
+          "id": "py-clean-ternary",
+          "suite": "heldout",
+          "file": "is_positive.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "clean",
+          "elapsedMs": 150,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": []
+        },
+        {
+          "id": "js-clean-early-return",
+          "suite": "heldout",
+          "file": "validate.js",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "clean",
+          "elapsedMs": 144,
+          "error": null,
+          "decisionSummary": null,
+          "schemaRejected": []
+        }
+      ]
+    },
+    "staged_base_base": {
+      "label": "Staged S1:Base + S2:Base",
+      "mode": "staged",
+      "models": "qwen2.5-coder:3b -> qwen2.5-coder:3b",
+      "metricsAll12": {
+        "totalCases": 12,
+        "tp": 6,
+        "fp": 1,
+        "fn": 1,
+        "tn": 4,
+        "abstentions": 1,
+        "errors": 1,
+        "accuracy": 0.833,
+        "precision": 0.857,
+        "recall": 0.857,
+        "f1": 0.857,
+        "falsePositiveRate": 0.2,
+        "totalMs": 95486,
+        "avgMs": 7957,
+        "peakOllamaVramMB": 2063,
+        "peakGpuVramMB": 2671,
+        "peakOsUsedMB": 5556
+      },
+      "metricsDev4": {
+        "totalCases": 4,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "abstentions": 0,
+        "errors": 0,
+        "accuracy": 1,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "falsePositiveRate": 0,
+        "totalMs": 21797,
+        "avgMs": 5449,
+        "peakOllamaVramMB": null,
+        "peakGpuVramMB": null,
+        "peakOsUsedMB": null
+      },
+      "metricsHeldOut8": {
+        "totalCases": 8,
+        "tp": 4,
+        "fp": 1,
+        "fn": 1,
+        "tn": 2,
+        "abstentions": 1,
+        "errors": 1,
+        "accuracy": 0.75,
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1": 0.8,
+        "falsePositiveRate": 0.333,
+        "totalMs": 73689,
+        "avgMs": 9211,
+        "peakOllamaVramMB": null,
+        "peakGpuVramMB": null,
+        "peakOsUsedMB": null
+      },
+      "cases": [
+        {
+          "id": "dev-py-eligible",
+          "suite": "dev",
+          "file": "eligible.py",
+          "category": "boundary_bug",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 5181,
+          "error": null,
+          "decisionSummary": [
+            "accepted:accepted"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "dev-py-discount",
+          "suite": "dev",
+          "file": "discount.py",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 6047,
+          "error": null,
+          "decisionSummary": [
+            "accepted:accepted"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "dev-py-double",
+          "suite": "dev",
+          "file": "double.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "clean",
+          "elapsedMs": 5459,
+          "error": null,
+          "decisionSummary": [
+            "rejected:equivalent_behavior"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "dev-py-is-closed",
+          "suite": "dev",
+          "file": "is_closed.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "clean",
+          "elapsedMs": 5110,
+          "error": null,
+          "decisionSummary": [
+            "rejected:equivalent_behavior"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "py-avg-empty",
+          "suite": "heldout",
+          "file": "average.py",
+          "category": "reliability",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 8457,
+          "error": null,
+          "decisionSummary": [
+            "accepted:accepted"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "js-clamp-inverted",
+          "suite": "heldout",
+          "file": "clamp.js",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 6938,
+          "error": null,
+          "decisionSummary": [
+            "accepted:accepted"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "js-loop-off-by-one",
+          "suite": "heldout",
+          "file": "total.js",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 9272,
+          "error": null,
+          "decisionSummary": [
+            "accepted:accepted"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "py-auth-bypass",
+          "suite": "heldout",
+          "file": "auth.py",
+          "category": "security",
+          "expectedIssue": true,
+          "verdictType": "error",
+          "elapsedMs": 29682,
+          "error": "Ollama returned an incomplete or empty review.",
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "js-var-convention",
+          "suite": "heldout",
+          "file": "user.js",
+          "category": "convention",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 5891,
+          "error": null,
+          "decisionSummary": [
+            "accepted:accepted"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "js-clean-template",
+          "suite": "heldout",
+          "file": "greet.js",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "clean",
+          "elapsedMs": 2815,
+          "error": null,
+          "decisionSummary": [],
+          "schemaRejected": null
+        },
+        {
+          "id": "py-clean-ternary",
+          "suite": "heldout",
+          "file": "is_positive.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "clean",
+          "elapsedMs": 5774,
+          "error": null,
+          "decisionSummary": [
+            "rejected:equivalent_behavior"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "js-clean-early-return",
+          "suite": "heldout",
+          "file": "validate.js",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "issues",
+          "elapsedMs": 4860,
+          "error": null,
+          "decisionSummary": [
+            "accepted:accepted"
+          ],
+          "schemaRejected": null
+        }
+      ]
+    },
+    "staged_ft_base": {
+      "label": "Staged S1:FT + S2:Base",
+      "mode": "staged",
+      "models": "cra-qwen3b-lora -> qwen2.5-coder:3b",
+      "metricsAll12": {
+        "totalCases": 12,
+        "tp": 5,
+        "fp": 2,
+        "fn": 2,
+        "tn": 2,
+        "abstentions": 2,
+        "errors": 2,
+        "accuracy": 0.583,
+        "precision": 0.714,
+        "recall": 0.714,
+        "f1": 0.714,
+        "falsePositiveRate": 0.4,
+        "totalMs": 195147,
+        "avgMs": 16262,
+        "peakOllamaVramMB": 2063,
+        "peakGpuVramMB": 2515,
+        "peakOsUsedMB": 5322
+      },
+      "metricsDev4": {
+        "totalCases": 4,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "abstentions": 1,
+        "errors": 1,
+        "accuracy": 0.75,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "falsePositiveRate": 0,
+        "totalMs": 66675,
+        "avgMs": 16669,
+        "peakOllamaVramMB": null,
+        "peakGpuVramMB": null,
+        "peakOsUsedMB": null
+      },
+      "metricsHeldOut8": {
+        "totalCases": 8,
+        "tp": 3,
+        "fp": 2,
+        "fn": 2,
+        "tn": 1,
+        "abstentions": 1,
+        "errors": 1,
+        "accuracy": 0.5,
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1": 0.6,
+        "falsePositiveRate": 0.667,
+        "totalMs": 128472,
+        "avgMs": 16059,
+        "peakOllamaVramMB": null,
+        "peakGpuVramMB": null,
+        "peakOsUsedMB": null
+      },
+      "cases": [
+        {
+          "id": "dev-py-eligible",
+          "suite": "dev",
+          "file": "eligible.py",
+          "category": "boundary_bug",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 11810,
+          "error": null,
+          "decisionSummary": [
+            "accepted:accepted"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "dev-py-discount",
+          "suite": "dev",
+          "file": "discount.py",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 18656,
+          "error": null,
+          "decisionSummary": [
+            "accepted:accepted"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "dev-py-double",
+          "suite": "dev",
+          "file": "double.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "clean",
+          "elapsedMs": 16127,
+          "error": null,
+          "decisionSummary": [
+            "rejected:equivalent_behavior"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "dev-py-is-closed",
+          "suite": "dev",
+          "file": "is_closed.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "error",
+          "elapsedMs": 20082,
+          "error": "Ollama returned an incomplete or empty review.",
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "py-avg-empty",
+          "suite": "heldout",
+          "file": "average.py",
+          "category": "reliability",
+          "expectedIssue": true,
+          "verdictType": "clean",
+          "elapsedMs": 8581,
+          "error": null,
+          "decisionSummary": [],
+          "schemaRejected": null
+        },
+        {
+          "id": "js-clamp-inverted",
+          "suite": "heldout",
+          "file": "clamp.js",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 17844,
+          "error": null,
+          "decisionSummary": [
+            "accepted:accepted"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "js-loop-off-by-one",
+          "suite": "heldout",
+          "file": "total.js",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 20367,
+          "error": null,
+          "decisionSummary": [
+            "accepted:accepted"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "py-auth-bypass",
+          "suite": "heldout",
+          "file": "auth.py",
+          "category": "security",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 19787,
+          "error": null,
+          "decisionSummary": [
+            "accepted:accepted"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "js-var-convention",
+          "suite": "heldout",
+          "file": "user.js",
+          "category": "convention",
+          "expectedIssue": true,
+          "verdictType": "error",
+          "elapsedMs": 20237,
+          "error": "Ollama returned an incomplete or empty review.",
+          "decisionSummary": null,
+          "schemaRejected": null
+        },
+        {
+          "id": "js-clean-template",
+          "suite": "heldout",
+          "file": "greet.js",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "clean",
+          "elapsedMs": 7272,
+          "error": null,
+          "decisionSummary": [],
+          "schemaRejected": null
+        },
+        {
+          "id": "py-clean-ternary",
+          "suite": "heldout",
+          "file": "is_positive.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "issues",
+          "elapsedMs": 15887,
+          "error": null,
+          "decisionSummary": [
+            "accepted:accepted"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "js-clean-early-return",
+          "suite": "heldout",
+          "file": "validate.js",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "issues",
+          "elapsedMs": 18497,
+          "error": null,
+          "decisionSummary": [
+            "accepted:accepted"
+          ],
+          "schemaRejected": null
+        }
+      ]
+    },
+    "staged_ft_ft": {
+      "label": "Staged S1:FT + S2:FT",
+      "mode": "staged",
+      "models": "cra-qwen3b-lora -> cra-qwen3b-lora",
+      "metricsAll12": {
+        "totalCases": 12,
+        "tp": 3,
+        "fp": 1,
+        "fn": 4,
+        "tn": 2,
+        "abstentions": 3,
+        "errors": 0,
+        "accuracy": 0.417,
+        "precision": 0.75,
+        "recall": 0.429,
+        "f1": 0.545,
+        "falsePositiveRate": 0.2,
+        "totalMs": 73410,
+        "avgMs": 6118,
+        "peakOllamaVramMB": 2063,
+        "peakGpuVramMB": 2523,
+        "peakOsUsedMB": 5111
+      },
+      "metricsDev4": {
+        "totalCases": 4,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "abstentions": 1,
+        "errors": 0,
+        "accuracy": 0.75,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "falsePositiveRate": 0,
+        "totalMs": 25441,
+        "avgMs": 6360,
+        "peakOllamaVramMB": null,
+        "peakGpuVramMB": null,
+        "peakOsUsedMB": null
+      },
+      "metricsHeldOut8": {
+        "totalCases": 8,
+        "tp": 1,
+        "fp": 1,
+        "fn": 4,
+        "tn": 1,
+        "abstentions": 2,
+        "errors": 0,
+        "accuracy": 0.25,
+        "precision": 0.5,
+        "recall": 0.2,
+        "f1": 0.286,
+        "falsePositiveRate": 0.333,
+        "totalMs": 47969,
+        "avgMs": 5996,
+        "peakOllamaVramMB": null,
+        "peakGpuVramMB": null,
+        "peakOsUsedMB": null
+      },
+      "cases": [
+        {
+          "id": "dev-py-eligible",
+          "suite": "dev",
+          "file": "eligible.py",
+          "category": "boundary_bug",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 11006,
+          "error": null,
+          "decisionSummary": [
+            "accepted:accepted"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "dev-py-discount",
+          "suite": "dev",
+          "file": "discount.py",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 6143,
+          "error": null,
+          "decisionSummary": [
+            "accepted:accepted"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "dev-py-double",
+          "suite": "dev",
+          "file": "double.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "clean",
+          "elapsedMs": 4781,
+          "error": null,
+          "decisionSummary": [
+            "rejected:equivalent_behavior"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "dev-py-is-closed",
+          "suite": "dev",
+          "file": "is_closed.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "incomplete",
+          "elapsedMs": 3511,
+          "error": null,
+          "decisionSummary": [
+            "rejected:missing_fields"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "py-avg-empty",
+          "suite": "heldout",
+          "file": "average.py",
+          "category": "reliability",
+          "expectedIssue": true,
+          "verdictType": "clean",
+          "elapsedMs": 2824,
+          "error": null,
+          "decisionSummary": [],
+          "schemaRejected": null
+        },
+        {
+          "id": "js-clamp-inverted",
+          "suite": "heldout",
+          "file": "clamp.js",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "issues",
+          "elapsedMs": 5933,
+          "error": null,
+          "decisionSummary": [
+            "accepted:accepted"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "js-loop-off-by-one",
+          "suite": "heldout",
+          "file": "total.js",
+          "category": "functional_bug",
+          "expectedIssue": true,
+          "verdictType": "clean",
+          "elapsedMs": 9306,
+          "error": null,
+          "decisionSummary": [
+            "rejected:equivalent_behavior"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "py-auth-bypass",
+          "suite": "heldout",
+          "file": "auth.py",
+          "category": "security",
+          "expectedIssue": true,
+          "verdictType": "clean",
+          "elapsedMs": 4854,
+          "error": null,
+          "decisionSummary": [],
+          "schemaRejected": null
+        },
+        {
+          "id": "js-var-convention",
+          "suite": "heldout",
+          "file": "user.js",
+          "category": "convention",
+          "expectedIssue": true,
+          "verdictType": "incomplete",
+          "elapsedMs": 13483,
+          "error": null,
+          "decisionSummary": [
+            "rejected:missing_fields"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "js-clean-template",
+          "suite": "heldout",
+          "file": "greet.js",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "clean",
+          "elapsedMs": 1822,
+          "error": null,
+          "decisionSummary": [],
+          "schemaRejected": null
+        },
+        {
+          "id": "py-clean-ternary",
+          "suite": "heldout",
+          "file": "is_positive.py",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "issues",
+          "elapsedMs": 4050,
+          "error": null,
+          "decisionSummary": [
+            "accepted:accepted"
+          ],
+          "schemaRejected": null
+        },
+        {
+          "id": "js-clean-early-return",
+          "suite": "heldout",
+          "file": "validate.js",
+          "category": "clean_refactor",
+          "expectedIssue": false,
+          "verdictType": "incomplete",
+          "elapsedMs": 5697,
+          "error": null,
+          "decisionSummary": [
+            "rejected:missing_fields"
+          ],
+          "schemaRejected": null
+        }
+      ]
+    }
+  }
+}

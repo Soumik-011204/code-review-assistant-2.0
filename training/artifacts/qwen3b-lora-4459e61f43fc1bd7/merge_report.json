@@ -1,0 +1,58 @@
+{
+  "base_model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+  "peft_type": "LORA",
+  "r": 8,
+  "lora_alpha": 16,
+  "scaling": 2.0,
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "merged_tensor_count": 72,
+  "overall_max_abs_delta": 0.002767592668533325,
+  "mean_tensor_max_abs_delta": 0.0018149733724486497,
+  "layer0_q_proj": {
+    "dtype": "BF16",
+    "shape": [
+      2048,
+      2048
+    ],
+    "max_abs_delta": 0.0011787202674895525,
+    "mean_abs_delta": 0.00013779512664768845,
+    "base_fro": 70.37969970703125,
+    "delta_fro": 0.36568784713745117
+  },
+  "layer0_v_proj": {
+    "dtype": "BF16",
+    "shape": [
+      256,
+      2048
+    ],
+    "max_abs_delta": 0.0012209879932925105,
+    "mean_abs_delta": 0.00016141854575835168,
+    "base_fro": 11.153139114379883,
+    "delta_fro": 0.15103597939014435
+  },
+  "layer35_q_proj": {
+    "dtype": "BF16",
+    "shape": [
+      2048,
+      2048
+    ],
+    "max_abs_delta": 0.0022089353296905756,
+    "mean_abs_delta": 0.0002230241079814732,
+    "base_fro": 43.75452423095703,
+    "delta_fro": 0.6239604353904724
+  },
+  "layer35_v_proj": {
+    "dtype": "BF16",
+    "shape": [
+      256,
+      2048
+    ],
+    "max_abs_delta": 0.001942142378538847,
+    "mean_abs_delta": 0.0002831365854945034,
+    "base_fro": 24.546730041503906,
+    "delta_fro": 0.2696198523044586
+  }
+}

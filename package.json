@@ -7,13 +7,18 @@
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
     "test:patterns": "node test/test-patterns.js",
-    "test:webhook": "node test/test-webhook.js"
+    "test:webhook": "node test/test-webhook.js",
+    "test:offline": "node test/baseline-offline.js && node test/test-diagnostics.js && node test/test-security-api.js",
+    "eval:benchmark": "node test/evaluate-benchmark.js",
+    "eval:adapter": "node test/evaluate-adapter-comparison.js"
   },
   "keywords": [
     "github-bot",
     "code-review",
     "ai",
-    "openai",
+    "ollama",
+    "qwen",
+    "qlora",
     "mongodb",
     "developer-tools"
   ],

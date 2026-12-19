@@ -20,7 +20,7 @@
 
 Manual Pull Request (PR) reviews consume significant developer time and often suffer from inconsistent standards and lost institutional memory. While cloud-based AI code review bots automate basic feedback, they are stateless, incur recurring API costs, raise source-code privacy concerns, and frequently repeat generic advice or hallucinate unsupported claims. **CRA 2.0 (Code Review Assistant with Team Memory)** addresses these gaps by pairing a locally hosted open-weight coding model (**Qwen2.5-Coder 3B Instruct** served via Ollama) with a **two-stage hybrid verification pipeline**, **human-governed MongoDB team memory**, **multilingual and tone-controlled presentation** (English, Hindi, Bengali, Assamese), and **parameter-efficient QLoRA fine-tuning**.
 
-To prevent unverified hallucinations and false positives common in small 3B-parameter models, CRA 2.0 separates candidate generation (Stage 1) from independent behavioral verification (Stage 2) and enforces a deterministic validation gate checking file paths, diff hunk line evidence, required fields, severity bounds, behavioral equivalence, and deduplication. A diagnostic runner records per-finding accept/reject reasons (`malformed_output`, `missing_fields`, `unknown_file_path`, `unmatched_evidence`, `invalid_severity`, `equivalent_behavior`, `duplicate`), distinguishing verified clean reviews from failed verifications (`Review incomplete`). Experimental evaluation demonstrates that resolving multi-line scaffold evidence mismatches and enforcing concrete before/after execution prompts improved staged accuracy on four development fixtures from **0/4 verdicts (4/4 abstentions)** to **4/4 accurate verdicts (0 false alarms, 0 abstentions in 24.023s)**. An additional 8-case held-out Python/JavaScript ablation and live multilingual/tone evaluation document both strengths and honest 3B-model limitations, while 4-bit NF4 QLoRA fine-tuning on a Google Colab Tesla T4 GPU reduced held-out test cross-entropy loss from **1.5317** (`base_loss`) to **1.2006** (`tuned_loss`, **-21.6%**).
+To prevent unverified hallucinations and false positives common in small 3B-parameter models, CRA 2.0 separates candidate generation (Stage 1) from independent behavioral verification (Stage 2) and enforces a deterministic validation gate checking file paths, diff hunk line evidence, required fields, severity bounds, behavioral equivalence, and deduplication. A diagnostic runner records per-finding accept/reject reasons (`malformed_output`, `missing_fields`, `unknown_file_path`, `unmatched_evidence`, `invalid_severity`, `equivalent_behavior`, `duplicate`), distinguishing verified clean reviews from failed verifications (`Review incomplete`). Experimental evaluation demonstrates that resolving multi-line scaffold evidence mismatches improved staged accuracy on four development fixtures from **0/4 verdicts (4/4 abstentions)** to **4/4 accurate verdicts (0 false alarms in 24.023s)**. Scaled 4-bit NF4 QLoRA fine-tuning on a Google Colab Tesla T4 GPU (`479` rows built from `1,500` merged permissive-licensed PRs across `19` repos) reduced held-out test cross-entropy loss from **1.4782** to **0.4867** (**-67.1%**, validation loss `0.2588`). Merging all **72** LoRA tensors via a pure-NumPy streaming merger (`training/merge-and-build-gguf.py`), quantizing with `llama.cpp` `b13518` to `Q4_K_M` (`1,929,911,008` bytes), and running a strictly controlled **7-way A/B benchmark** in Ollama `0.40.23` (`qwen2.5-coder:3b` vs. `cra-qwen3b-lora`) exposed a critical negative finding: under the training prompt, the fine-tuned model suffered **100% empty-array mode collapse (`26/26` tested diffs returned `{"findings": []}`)** caused by per-example cross-entropy loss dilution (`2.6%` of target chars vs. `55.5%` of gradient updates from 16-char clean answers) and a `76.9%` clean validation split (`pallets/flask`). Consequently, **`Staged Base+Base` (`qwen2.5-coder:3b`) remains the production default** (`0.833` accuracy, `0.857` F1, `6/7` correct fixes, `0` harmful fixes posted).
 
 ---
 
@@ -164,14 +164,15 @@ CRA supports four languages (`English`, `Hindi`, `Bengali`, `Assamese`) and four
 
 ---
 
-## 7. QLoRA Fine-Tuning & Dataset Pipeline
+## 7. QLoRA Fine-Tuning, Dataset Pipeline & GGUF Model Build
 
-Because the development laptop's NVIDIA RTX 3050 Laptop GPU has **4096 MiB VRAM** (`~2.4 GB` occupied by Ollama and desktop processes) and lacks local PyTorch CUDA packages, QLoRA fine-tuning is structured for **Google Colab (Tesla T4 15.6 GB GPU)** via `training/CRA-QLoRA.ipynb`:
+Because the development laptop's NVIDIA RTX 3050 Laptop GPU has **4096 MiB VRAM** and **5.9 GB OS RAM**, QLoRA training ran on **Google Colab (Tesla T4 15.6 GB GPU)** via `training/CRA-QLoRA.ipynb`, while adapter merging and GGUF quantization ran locally using a streaming pure-NumPy pipeline:
 
-- **Dataset Collector (`training/collect-github-prs.js`)**: Fetches closed PR diffs and comments via Octokit while filtering repositories against permissive SPDX licenses (`MIT`, `Apache-2.0`, `BSD-3-Clause`, `BSD-2-Clause`, `ISC`) and recording source provenance.
-- **Schema & Leakage Validator (`training/validate-dataset.js`)**: Enforces `{repository, license, diff, findings}`, valid severities, `>= 3` distinct repositories for repository-disjoint splits, deduplicated diffs, and zero exact or 4-gram Jaccard (`>= 0.7`) leakage against evaluation fixtures.
-- **Curated Dataset (`training/reviews.jsonl`)**: `18` MIT-licensed examples across `6` distinct repositories (`12` train, `3` validation, `3` test; `6` clean and `12` issue examples), verified with `0` validation errors and `0` eval leakage.
-- **Ollama Export Template (`training/Modelfile.template`)**: Ready ChatML template (`temperature 0`, `num_predict 1024`) for importing merged/quantized `Q4_K_M` GGUF weights into Ollama.
+- **Dataset Collector (`training/collect-github-prs.js`)**: Fetches merged PR diffs and inline comments via Octokit while filtering repositories against permissive SPDX licenses (`MIT`, `Apache-2.0`, `BSD-3-Clause`, `BSD-2-Clause`, `ISC`) and recording source provenance. Collected **`1,500` merged PRs**.
+- **Balanced Dataset Builder (`training/build-training-dataset.js`)**: Produced **`training/reviews_1500.jsonl`** (`479` validated rows across `19` distinct repos: `213` issue rows with `250` findings + `266` clean PRs; `MIT: 341`, `BSD-3-Clause: 97`, `Apache-2.0: 41`). Severity breakdown: `low: 136` (`54.4%`), `medium: 89` (`35.6%`), `high: 25` (`10.0%`).
+- **Schema & Leakage Validator (`training/validate-dataset.js`)**: Enforces `{repository, license, diff, findings}`, valid severities, `>= 3` distinct repositories for repository-disjoint splits, deduplicated diffs, and zero exact or 4-gram Jaccard (`>= 0.7`) leakage against evaluation fixtures (`passed: true`, `0` errors).
+- **Low-RAM Streaming LoRA Merger (`training/merge-and-build-gguf.py`)**: Because Ollama `0.40.23` removed runtime `ADAPTER` loading (`Error: LoRA adapters are no longer supported`), we wrote a pure-NumPy tensor-by-tensor merger preserving `BF16` via round-to-nearest-even (< 250 MB RAM peak). It merged all **72** target tensors (`q_proj`, `v_proj` × 36 layers, `r=8`, `alpha=16`, `scaling=2.0`) into `Qwen/Qwen2.5-Coder-3B-Instruct` (`overall_max_abs_delta = 0.002768`; `merge_report.json`).
+- **GGUF Quantization & Ollama Import (`training/Modelfile.lora`)**: Converted merged shards via `llama.cpp` `b13518` (`5,886.42 MiB` F16) and quantized with `llama-quantize.exe` (`Q4_K_M`, `114.97s`) to **`1,834.82 MiB`** (`4.9876 BPW`, `1,929,911,008` bytes, SHA-256 `ED69015D341CA5DA7A5F25C492EC636A717317E4C57EB8FCDB5CA5ED3002CA89`). Imported as **`cra-qwen3b-lora:latest`** (`c40d8bbf3042`) using the identical template and system layers as stock `qwen2.5-coder:3b` (`f72c60cabf62`).
 
 ---
 
@@ -207,22 +208,31 @@ Evaluated via `node test/evaluate-benchmark.js` (`cra-eval-P9mR5V/summary.json`)
 
 ### 8.3 Google Colab QLoRA Training Results (Tesla T4 GPU)
 
-Executed in `training/CRA-QLoRA.ipynb` (`4-bit NF4`, LoRA `r=8`, `lora_alpha=16`, `q_proj`/`v_proj`, `3` epochs, `lr=2e-4`):
+| Run | Dataset Split | Base Loss | Val Loss | Test Loss |
+|---|---|---:|---:|---:|
+| Run 1 (`qwen3b-lora-ac4a6980d25bedc2`) | `18` rows, `6` repos, `3` epochs | `1.5317` | `1.1447` | `1.2006` (**-21.6%**) |
+| Run 2 (`qwen3b-lora-4459e61f43fc1bd7`) | `479` rows, `19` repos, `1` epoch (`102` steps) | `1.4782` | `0.2588` | `0.4867` (**-67.1%**) |
 
-| Metric | Value | Notes |
-|---|---:|---|
-| Base Test Loss (`base_loss`) | `1.5317` | Untuned `Qwen/Qwen2.5-Coder-3B-Instruct` (`6.06s` eval) |
-| Validation Loss (`eval_loss`) | `1.1447` | Repository-disjoint validation split (`1.55s` eval) |
-| Fine-Tuned Test Loss (`tuned_loss`) | `1.2006` | **-21.6% (`-0.3312`)** loss reduction (`1.54s` eval) |
+### 8.4 Controlled 7-Way A/B Benchmark (`qwen2.5-coder:3b` vs. `cra-qwen3b-lora`)
 
-Saved weights (`adapter_model.safetensors`, `adapter_config.json`) and `metrics.json` are stored in `training/artifacts/qwen3b-lora-ac4a6980d25bedc2/`.
+Evaluated across all 12 cases (4 dev + 8 held-out Python/JS) via `npm run eval:adapter` ([`results/adapter_ab_summary.json`](results/adapter_ab_summary.json)):
 
-### 8.4 Automated Verification Suites
-- `test/baseline-offline.js`: Pattern extraction unit tests (3/3) + signed webhook end-to-end simulation (**Passed**).
-- `test/test-diagnostics.js`: All rejection reasons, deduplication, convention preservation, clean-vs-incomplete distinction, and HTTP `500` retry (**Passed**).
-- `test/test-security-api.js`: Fail-closed `403` auth, `GET/PUT` settings & pattern governance, `401` signature rejection, `x-github-delivery` replay protection, and per-PR concurrency lock (**Passed**).
-- `training/validate-dataset.js`: Dataset schema, license, repo-split, and eval-leakage checks (**Passed**).
-- Live integration checks: Express (`200`), MongoDB Atlas (`[OK] MongoDB connected`), GitHub `ping` webhook (`200 OK`), and read-only PR diff fetch (**Passed**).
+| Configuration | TP | FP | FN | TN | Abst | Err | Acc (12) | Prec | Rec | F1 (12) | F1 (HO-8) | Fix Acc (/7) | Avg ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`staged_base_base`** *(default)* | 6 | 1 | 1 | 4 | 1 | 1 | **0.833** | 0.857 | 0.857 | 0.857 | 0.800 | **6/7** | 7,957 |
+| `direct_base` | 7 | 1 | 0 | 2 | 2 | 2 | 0.750 | **0.875** | **1.000** | **0.933** | **0.909** | 5/7 | 6,399 |
+| `direct_ft` | 6 | 1 | 1 | 4 | **0** | **0** | **0.833** | 0.857 | 0.857 | 0.857 | 0.800 | 4/7 | **1,462** |
+| `staged_ft_base` *(hybrid)* | 5 | 2 | 2 | 2 | 2 | 2 | 0.583 | 0.714 | 0.714 | 0.714 | 0.600 | 4/7 | 16,262 |
+| `staged_ft_ft` | 3 | 1 | 4 | 2 | 3 | 0 | 0.417 | 0.750 | 0.429 | 0.545 | 0.286 | 2/7 | 6,118 |
+| `trained_schema_base` | 0 | 0 | 7 | 0 | 12 | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0/7 | 1,642 |
+| `trained_schema_ft` | 0 | 0 | 7 | 5 | 0 | 0 | 0.417 | 0.000 | 0.000 | 0.000 | 0.000 | 0/7 | 142 |
+
+**Post-Mortem Findings**: Under the exact training prompt, `cra-qwen3b-lora` returned **`{"findings": []}` on 26/26 tested diffs** (`12/12` CRA benchmark + `5/5` test `psf/requests` bugs + `3/3` clean `psf/requests` + `3/3` val `pallets/flask` bugs + `3/3` train `sindresorhus/got` bugs). Clean answers (`16` chars) formed only **`2.6%` of target character mass** (`4,256` chars) yet drove **`55.5%` of gradient updates** (`266/479`) under per-example mean cross-entropy loss, while `pallets/flask` (validation) was **`76.9%` clean (`20/26`)**. Severity skew (`54.4%` `low`) downgraded all accepted `staged_ft_ft` bugs to `low`, schema drift triggered `3` `missing_fields` abstentions, and swapping FT/Base on 4 GB VRAM made `staged_ft_base` `2.04×` slower (`16.26s` vs `7.96s`). While `direct_ft` ran **`4.38×` faster** (`1.46s` vs `6.40s`) with `0` errors, it missed `average.py` (`127 ms`) and suggested keeping `x < max` on `clamp.js`. **`Staged Base+Base` remains production default.**
+
+### 8.5 Automated Verification Suites
+- `npm run test:offline` (`baseline-offline.js`, `test-diagnostics.js`, `test-security-api.js`): Pattern extraction (3/3), PR #42 signed webhook simulation, all 7 rejection codes + Git metadata/deleted-file tests, `403` fail-closed auth, replay protection, and per-PR locks (**Passed**).
+- `node training/validate-dataset.js training/reviews_1500.jsonl`: `479` rows, `19` repos, `0` errors, `0` near-duplicates (**Passed**).
+- Live integration checks: Express (`200`), MongoDB Atlas (`[OK] MongoDB connected` with `5s` offline fallback), Ollama `qwen2.5-coder:3b` and `cra-qwen3b-lora:latest` (**Passed**).
 
 ---
 
@@ -241,16 +251,16 @@ Saved weights (`adapter_model.safetensors`, `adapter_config.json`) and `metrics.
 
 ## 10. Limitations & Future Scope
 
-1. **Small-Model Reasoning Ceiling**: `qwen2.5-coder:3b` still makes occasional arithmetic/control-flow tracing mistakes on unseen diffs (`clamp.js`, `total.js`, `validate.js`); benchmarking `7B`+ models (`CRA_MODEL`) or merging the fine-tuned LoRA adapter into Ollama (`Q4_K_M` GGUF) is planned next.
-2. **Dataset Scale**: While `training/reviews.jsonl` validated the end-to-end Colab QLoRA pipeline with a `21.6%` test loss drop, production quality requires scaling to hundreds of human-reviewed permissive PRs across diverse repositories.
+1. **Small-Model Reasoning Ceiling**: `qwen2.5-coder:3b` still makes occasional arithmetic/control-flow tracing mistakes on unseen diffs (`clamp.js`, `total.js`, `validate.js`); benchmarking `7B`+ models (`CRA_MODEL`) is a natural hardware-upgrade path.
+2. **QLoRA V2 Empty-Array Mode Collapse**: Although Run 2 (`479` rows, `1,500` PRs) cut test loss by **`-67.1%`**, per-example loss dilution from `16`-char `{"findings": []}` targets (`2.6%` of chars, `55.5%` of updates) collapsed recall to `0/26` under the training prompt. V3 training should align JSON with `presentDiff()` + `before_output`/`after_output`, weight loss per token (or cap clean PRs at 20–30%), balance severities, and select checkpoints by **macro-F1 / non-empty bug recall** rather than unweighted `eval_loss`.
 3. **In-Memory Replay/Lock State**: `seenDeliveries` and `inFlightPRs` reset on Node process restart; persisting delivery state in MongoDB or Redis would provide durable multi-instance replay recovery.
-4. **AST / Static Analysis Augmentation**: Integrating deterministic AST/linter checks (e.g., ESLint, Ruff/AST parsing) alongside LLM verification in Stage D can catch syntax and static bugs without relying on 3B token generation.
+4. **AST / Static Analysis Augmentation**: Integrating deterministic AST/linter checks (e.g., ESLint, Ruff/AST parsing) alongside LLM verification can catch syntax and boolean bugs without relying on 3B token generation.
 
 ---
 
 ## 11. Conclusion
 
-CRA 2.0 successfully demonstrates an end-to-end, privacy-preserving, locally hosted AI Code Review Assistant tailored for team workflows. By combining **two-stage hybrid LLM reasoning**, **strict diff-evidence validation**, **human-governed MongoDB team memory**, **deterministic multilingual/tone presentation**, **cryptographic webhook & API hardening**, and **verified 4-bit QLoRA fine-tuning on Colab GPU**, the project addresses the major reliability, cost, and memory limitations of stateless review bots while honestly documenting empirical benchmarks and model boundaries.
+CRA 2.0 demonstrates a complete, privacy-preserving, locally hosted AI Code Review Assistant engineered from webhook security all the way through QLoRA fine-tuning, low-RAM streaming LoRA merging (`training/merge-and-build-gguf.py`), `Q4_K_M` GGUF quantization, and controlled A/B benchmarking in Ollama. Crucially, rigorous downstream evaluation prevented a classic ML deployment mistake: shipping a fine-tuned model solely on a `-67.1%` cross-entropy loss drop would have deployed a collapsed reviewer returning `{"findings": []}` on every PR. By keeping **`Staged Base+Base` (`qwen2.5-coder:3b`)** as the default (`0.833` accuracy, `6/7` correct fixes, `0` harmful fixes posted) and documenting the exact root cause and V3 fix, CRA 2.0 delivers both a working tool and an honest, reproducible research benchmark.
 
 ---
 
